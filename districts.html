@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Districts &amp; Street Food — ROAM | Digital City Magazine</title>
+  <meta name="description" content="Explore Beyoğlu street by street: district stories, historic buildings, local shopkeepers, and street food in Istanbul.">
+
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+
+  
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/districts.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+
+  <script src="../js/main.js" defer></script>
+</head>
+<body data-page="districts" data-base="../">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-name">ROAM</span>
+        <span class="brand-sub">Digital City Magazine</span>
+      </a>
+
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="../index.html">Home</a></li>
+          <li class="has-dropdown">
+            <a href="districts.html" class="active" aria-current="page">Districts &amp; Street Food <span aria-hidden="true">&#9662;</span></a>
+            <ul class="dropdown">
+              <li><a href="districts.html#district">District stories</a></li>
+              <li><a href="districts.html#street-food">Street food</a></li>
+            </ul>
+          </li>
+          <li><a href="culture.html">Art &amp; Culture</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="sounds.html">City Sounds</a></li>
+          <li><a href="explore.html">Explore</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="btn alt saved-btn" id="open-saved">Saved (0)</button>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">ISSUE 01 &middot; ISTANBUL — BEYOĞLU</p>
+        <h1>Districts &amp; Street Food</h1>
+        <p class="hero-lead">The streets, the shopkeepers and the flavours of Beyoğlu, in our own photographs.</p>
+        <div class="hero-actions">
+          <a href="#district" class="btn">District stories</a>
+          <a href="#street-food" class="btn alt">Street food</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="district" class="district-section">
+      <div class="container">
+        <div class="story-long">
+          <p>
+            Beyoğlu is not merely a single avenue; it is an ancient hill drifting from the hum of İstiklal down toward the cool breeze of the shore, composing its own rhythm at every corner. On the main boulevard, the bell of the red tram cuts sharply through the rush of footsteps and the silence of shop windows. Yet, the moment you turn into a narrow side street just a step away, the city’s clamor gently dissolves, giving way to melodies drifting from an old radio, the clinking of tulip-shaped tea glasses, and the scent of fresh fruit in wooden crates.
+          </p>
+          <p>
+            The soul of this neighborhood lies hidden in the quiet details at eye level: stone facades patiently weathered by salty sea winds, shadowy passages linking two worlds, and enduring family-run stalls that have defied the passing decades. To walk here is to witness different seasons of time breathing side by side. Beneath the shade of 19th-century stone arches, humble repair workshops and corner bakeries—breathing the aroma of warm bread into the dawn—slumber together. With every step, you feel the profound history etched into the memory of these centuries-old walls deep within your heart.
+          </p>
+          <p>
+            Despite the exhausting tide of the crowds outside, stepping into Beyoğlu’s secluded alleys wraps your spirit in a familiar serenity, for everyone discovers a trace of their own story within this labyrinth. The secret to this magic lies in the genuine warmth of the local shopkeepers, who perch on stools outside their doors, offering heartfelt smiles to passersby and welcoming even a complete stranger like a lifelong friend. Escaping the soulless pace of the modern era to take refuge in these streets feels like stepping into an enchanted sanctuary where time stands still. When the crackle of an old vinyl record, the steam of freshly brewed tea, and sincere conversation intertwine, Beyoğlu places that pure, poignant nostalgia—long forgotten by the modern world—right back into the palm of your hand.
+          </p>
+        </div>
+
+        <div class="gallery-block">
+          <div class="gallery-toolbar">
+            <h3>Photo gallery</h3>
+            <div class="filter-bar" role="group" aria-label="Filter Beyoğlu gallery">
+              <div class="filter-tabs">
+                <button type="button" class="filter-btn active" data-filter="all">All</button>
+                <button type="button" class="filter-btn" data-filter="streets">Streets</button>
+                <button type="button" class="filter-btn" data-filter="buildings">Buildings</button>
+                <button type="button" class="filter-btn" data-filter="people">People</button>
+              </div>
+              <button type="button" id="reset" class="btn alt reset-btn">Reset</button>
+            </div>
+          </div>
+
+          <p id="empty" class="empty-state" hidden>No photographs match this filter. Select “All” or click Reset to view the full gallery.</p>
+
+          <div class="photo-grid" id="district-gallery">
+            
+            <figure class="photo-card" data-cat="streets">
+              <div class="photo-frame">
+                <img src="../images/districts/tramvay.jpeg" alt="Red historic Taksim-Tünel tram number 223 moving along İstiklal Caddesi" width="768" height="1024" loading="lazy">
+              </div>
+              <figcaption class="grid-caption">
+                <span class="caption-text">Taksim–Tünel tram</span>
+                <span class="pend">Pending verification</span>
+              </figcaption>
+              <div class="photo-story">
+                <span class="story-tag">STREETS</span>
+                <h4>The Crimson Pulse of İstiklal</h4>
+                <p>Every few minutes, a brass bell parts the crowd like water. Against pale stone facades, the red carriage glides along iron rails at the unhurried pace of another century.</p>
+                <span class="hand-note">Taksim–Tünel line, morning rush.</span>
+              </div>
+            </figure>
+
+           
+            <figure class="photo-card" data-cat="people">
+              <div class="photo-frame">
+                <img src="../images/districts/tramvaydede.jpeg" alt="Elderly passenger wearing a knit cap seated inside the wooden-framed window of the nostalgic red tram" width="768" height="1024" loading="lazy">
+              </div>
+              <figcaption class="grid-caption">
+                <span class="caption-text">Morning ride on the nostalgic tram</span>
+                <span class="pend">Pending verification</span>
+              </figcaption>
+              <div class="photo-story">
+                <span class="story-tag">PEOPLE</span>
+                <h4>Behind Wooden Window Frames</h4>
+                <p>Framed in varnished timber and sky reflections, a quiet morning passenger watches the avenue drift past—a portrait of stillness inside a moving landmark.</p>
+                <span class="hand-note">112 years on the rails.</span>
+              </div>
+            </figure>
+
+            
+            <figure class="photo-card" data-cat="people">
+              <div class="photo-frame">
+                <img src="../images/districts/biletalankadın.jpeg" alt="Passenger leaning from the wooden doorway of the red tram along İstiklal Caddesi" width="768" height="1024" loading="lazy">
+              </div>
+              <figcaption class="grid-caption">
+                <span class="caption-text">A short break in the heart of the city</span>
+                <span class="pend">Pending verification</span>
+              </figcaption>
+              <div class="photo-story">
+                <span class="story-tag">PEOPLE</span>
+                <h4>A Pause at the Platform</h4>
+                <p>At the open step of the carriage, everyday errands turn into a brief conversation between street and passenger before the bell rings again.</p>
+                <span class="hand-note">Midday stop along the avenue.</span>
+              </div>
+            </figure>
+
+            <figure class="photo-card" data-cat="buildings">
+              <div class="photo-frame">
+                <img src="../images/districts/sinegog.jpeg" alt="Arched stone facade and dome of a historic synagogue framed between narrow Beyoğlu apartment buildings" width="768" height="1024" loading="lazy">
+              </div>
+              <figcaption class="grid-caption">
+                <span class="caption-text">Ashkenazi Synagogue of Istanbul</span>
+                <span class="pend">Pending verification</span>
+              </figcaption>
+              <div class="photo-story">
+                <span class="story-tag">BUILDINGS</span>
+                <h4>Domes Between Narrow Walls</h4>
+                <p>Look up between two everyday apartment blocks and the skyline shifts. Arched stone windows and a weathered dome rise quietly above narrow residential alleys.</p>
+                <span class="hand-note">Layered architecture in Beyoğlu.</span>
+              </div>
+            </figure>
+
+            <figure class="photo-card" data-cat="buildings">
+              <div class="photo-frame">
+                <img src="../images/districts/kilisedış.jpeg" alt="Red brick Gothic-style church courtyard facade with a large rose window in Beyoğlu" width="768" height="1024" loading="lazy">
+              </div>
+              <figcaption class="grid-caption">
+                <span class="caption-text">Church of Saint Anthony of Padua</span>
+                <span class="pend">Pending verification</span>
+              </figcaption>
+              <div class="photo-story">
+                <span class="story-tag">BUILDINGS</span>
+                <h4>Brick &amp; Rose Window</h4>
+                <p>Stepping off the main boulevard through a quiet archway reveals a red-brick courtyard where geometric stonework softens the city noise to a whisper.</p>
+                <span class="hand-note">Courtyard sanctuary off İstiklal.</span>
+              </div>
+            </figure>
+
+            <figure class="photo-card" data-cat="buildings">
+              <div class="photo-frame">
+                <img src="../images/districts/kiliseiç.jpeg" alt="Vaulted church interior illuminated by tall blue and gold stained-glass windows" width="768" height="1024" loading="lazy">
+              </div>
+              <figcaption class="grid-caption">
+                <span class="caption-text">Stained-glass sanctuary</span>
+                <span class="pend">Pending verification</span>
+              </figcaption>
+              <div class="photo-story">
+                <span class="story-tag">BUILDINGS</span>
+                <h4>Cobalt Light &amp; Vaulted Silence</h4>
+                <p>Inside, tall stained-glass lancets filter the afternoon sun into deep blues and golds across pointed stone arches, creating a sanctuary of hush.</p>
+                <span class="hand-note">Quiet light beyond the courtyard doors.</span>
+              </div>
+            </figure>
+
+            <figure class="photo-card" data-cat="people">
+              <div class="photo-frame">
+                <img src="../images/districts/fotografci.jpeg" alt="Photographer raising a camera to capture Galata Tower at the end of a sunlit Beyoğlu street" width="768" height="1024" loading="lazy">
+              </div>
+              <figcaption class="grid-caption">
+                <span class="caption-text">Framing Galata Tower</span>
+                <span class="pend">Pending verification</span>
+              </figcaption>
+              <div class="photo-story">
+                <span class="story-tag">PEOPLE</span>
+                <h4>Framing the Stone Tower</h4>
+                <p>Where pastel facades narrow toward the horizon, a street photographer pauses mid-step to align his lens with the conical roof rising at the end of the lane.</p>
+                <span class="hand-note">Golden hour walking toward Galata.</span>
+              </div>
+            </figure>
+
+            
+            <figure class="photo-card" data-cat="streets">
+              <div class="photo-frame">
+                <img src="../images/districts/kedi.jpeg" alt="Tabby and white street cat looking upward beside a dark wooden doorway in Beyoğlu" width="768" height="1024" loading="lazy">
+              </div>
+              <figcaption class="grid-caption">
+                <span class="caption-text">The silent witness of the street</span>
+                <span class="pend">Pending verification</span>
+              </figcaption>
+              <div class="photo-story">
+                <span class="story-tag">STREETS</span>
+                <h4>Guardian of the Threshold</h4>
+                <p>Every Beyoğlu doorway has a resident who knows the street better than any map—sunbathing against dark timber panels and watching footsteps pass by.</p>
+                <span class="hand-note">Afternoon sun on a side street.</span>
+              </div>
+            </figure>
+
+            <figure class="photo-card" data-cat="streets">
+              <div class="photo-frame">
+                <img src="../images/districts/süsesya.jpeg" alt="Souvenir shop window displaying miniature Galata Towers, ceramic bowls, and rows of Istanbul magnets" width="768" height="1024" loading="lazy">
+              </div>
+              <figcaption class="grid-caption">
+                <span class="caption-text">Galata models &amp; shopfront</span>
+                <span class="pend">Pending verification</span>
+              </figcaption>
+              <div class="photo-story">
+                <span class="story-tag">STREETS</span>
+                <h4>A City in Miniature</h4>
+                <p>Behind glass and along green iron shutters, dozens of tiny stone towers, patterned ceramic bowls, and evil-eye charms turn a shopfront into a colorful mosaic.</p>
+                <span class="hand-note">Shopfront curiosities near Galata.</span>
+              </div>
+            </figure>
+
+         
+            <figure class="photo-card" data-cat="streets">
+              <div class="photo-frame">
+                <img src="../images/districts/elyapımı.jpeg" alt="Rows of colorful handmade crocheted floral and fruit earrings displayed on a street stall board" width="768" height="1024" loading="lazy">
+              </div>
+              <figcaption class="grid-caption">
+                <span class="caption-text">Handmade crochet stall</span>
+                <span class="pend">Pending verification</span>
+              </figcaption>
+              <div class="photo-story">
+                <span class="story-tag">STREETS</span>
+                <h4>Threads of Color on the Curb</h4>
+                <p>Row after row of hand-crocheted blossoms and tiny fruit motifs hang neatly on fabric boards—patient handcraft bringing warmth to stone alleyways.</p>
+                <span class="hand-note">The embodiment of patience.</span>
+              </div>
+            </figure>
+
+            <figure class="photo-card" data-cat="people">
+              <div class="photo-frame">
+                <img src="../images/districts/gelin.jpeg" alt="Bride and groom posing for wedding photographs beside a monumental rusticated stone building in Beyoğlu" width="768" height="1024" loading="lazy">
+              </div>
+              <figcaption class="grid-caption">
+                <span class="caption-text">Wedding portrait by stone facade</span>
+                <span class="pend">Pending verification</span>
+              </figcaption>
+              <div class="photo-story">
+                <span class="story-tag">PEOPLE</span>
+                <h4>Vows Against Rusticated Stone</h4>
+                <p>Beside monumental carved stone blocks and tall iron-grilled windows, a bride and groom turn a quiet Beyoğlu sidewalk into their own timeless stage.</p>
+                <span class="hand-note">A celebratory afternoon in Karaköy–Beyoğlu.</span>
+              </div>
+            </figure>
+
+       
+            <figure class="photo-card" data-cat="people">
+              <div class="photo-frame">
+                <img src="../images/districts/ödevcocuk.jpeg" alt="Young student holding a tablet while standing on the cobblestone square beside Galata Tower" width="768" height="1024" loading="lazy">
+              </div>
+              <figcaption class="grid-caption">
+                <span class="caption-text">A small record, a great labor—dedicated to Galata</span>
+                <span class="pend">Pending verification</span>
+              </figcaption>
+              <div class="photo-story">
+                <span class="story-tag">PEOPLE</span>
+                <h4>Notes at the Foot of the Tower</h4>
+                <p>Beneath the ancient stone masonry of Galata Square, a student pauses with a tablet in hand—modern study meeting centuries of city memory.</p>
+                <span class="hand-note">Galata Square, late afternoon.</span>
+              </div>
+            </figure>
+
+            <figure class="photo-card" data-cat="people">
+              <div class="photo-frame">
+                <img src="../images/districts/istiklalçocuk.jpeg" alt="Father carrying his child on his shoulder while walking along bustling İstiklal Caddesi" width="768" height="1024" loading="lazy">
+              </div>
+              <figcaption class="grid-caption">
+                <span class="caption-text">Afternoon walk on İstiklal</span>
+                <span class="pend">Pending verification</span>
+              </figcaption>
+              <div class="photo-story">
+                <span class="story-tag">PEOPLE</span>
+                <h4>Carried Above the Crowd</h4>
+                <p>Resting safely on a father’s shoulder beneath ornate 19th-century facades, a child takes in the steady stream of İstiklal Caddesi from above the street.</p>
+                <span class="hand-note">Everyday tenderness on the avenue.</span>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  
+    <section id="street-food" class="street-food-section">
+    </section>
+
+    <nav class="page-next" aria-label="Next section">
+      <div class="container page-next-inner">
+        <a href="../index.html" class="back-link">&larr; Keep exploring</a>
+        <a href="culture.html" class="next-link">Next: Art &amp; Culture &rarr;</a>
+      </div>
+    </nav>
+  </main>
+
+
+  <footer id="site-footer" class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="../index.html" class="footer-logo">ROAM</a>
+        <p class="footer-tagline">Every city has a story. Discover the streets. Feel the culture. Explore the city.</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="../index.html">Home</a>
+        <a href="districts.html">Districts &amp; Street Food</a>
+        <a href="culture.html">Art &amp; Culture</a>
+        <a href="events.html">Events</a>
+        <a href="sounds.html">City Sounds</a>
+        <a href="explore.html">Explore</a>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 ROAM Magazine. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var gallery = document.getElementById('district-gallery');
+      var filterBtns = document.querySelectorAll('.filter-btn');
+      var resetBtn = document.getElementById('reset');
+      var emptyMsg = document.getElementById('empty');
+      var cards = gallery ? gallery.querySelectorAll('.photo-card') : [];
+
+      function applyFilter(filterValue) {
+        if (!gallery) return;
+
+        filterBtns.forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.filter === filterValue);
+        });
+
+        var isSubTab = filterValue && filterValue !== 'all';
+        gallery.classList.toggle('is-filtered', isSubTab);
+
+        var visibleIndex = 0;
+        cards.forEach(function (card) {
+          card.classList.remove('is-reverse');
+          var matches = filterValue === 'all' || card.dataset.cat === filterValue;
+
+          if (matches) {
+            card.hidden = false;
+            if (isSubTab && visibleIndex % 2 === 1) {
+              card.classList.add('is-reverse');
+            }
+            visibleIndex++;
+          } else {
+            card.hidden = true;
+          }
+        });
+
+        if (emptyMsg) {
+          emptyMsg.hidden = visibleIndex > 0;
+        }
+      }
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyFilter(btn.dataset.filter);
+        });
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          applyFilter('all');
+        });
+      }
+    });
+  </script>
