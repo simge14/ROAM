@@ -1,0 +1,699 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Art &amp; Culture - ROAM</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Caveat&family=Fraunces:wght@700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      background: #EDE7DD;
+      color: #232528;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Fraunces', serif;
+      line-height: 1.2;
+    }
+
+    h1 { font-size: 64px; margin: 0; }
+    h2 { font-size: 40px; }
+    p { max-width: 70ch; }
+    a { color: #9C4A32; }
+    img { width: 100%; }
+
+    .kutu {
+      max-width: 1100px;
+      margin: auto;
+      padding: 30px 20px;
+    }
+
+    header { border-bottom: 2px solid #232528; }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+    }
+
+    nav a {
+      color: #232528;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    nav .aktif {
+      color: #9C4A32;
+      border-bottom: 3px solid #9C4A32;
+    }
+
+    .has-dropdown { position: relative; }
+
+    .dropdown {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 190px;
+      list-style: none;
+      padding: 10px 16px;
+      margin: 0;
+      background: #F4F1EA;
+      border: 2px solid #232528;
+      z-index: 10;
+    }
+
+    .has-dropdown:hover .dropdown,
+    .has-dropdown:focus-within .dropdown {
+      display: block;
+    }
+
+    .menu-toggle { display: none; }
+    .dropdown li { margin: 8px 0; }
+
+    .logo {
+      font-family: 'Fraunces', serif;
+      font-size: 28px;
+      margin-right: auto;
+    }
+
+    button, .buton {
+      background: #F4F1EA;
+      color: #232528;
+      border: 2px solid #232528;
+      box-shadow: 4px 4px 0 #232528;
+      padding: 8px 16px;
+      font-size: 16px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .buton {
+      background: #9C4A32;
+      color: #F4F1EA;
+    }
+
+    .ikili {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .uclu {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .plaka img {
+      height: 420px;
+      object-fit: cover;
+      border: 2px solid #232528;
+    }
+
+    figure { margin: 0; }
+
+    figcaption {
+      font-family: 'Caveat', cursive;
+      font-size: 21px;
+    }
+
+    .rehber {
+      background: #E6E2D6;
+      border-top: 2px solid #232528;
+      border-bottom: 2px solid #232528;
+    }
+
+    .filtre {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+
+    .kart {
+      background: #F4F1EA;
+      border: 2px solid #232528;
+      padding: 20px;
+    }
+
+    .tablo { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 16px;
+    }
+
+    th {
+      background: #232528;
+      color: #F4F1EA;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px;
+      border-bottom: 1px solid #C9C4B8;
+    }
+
+    .kahve {
+      background: #38210C;
+      color: #F4F1EA;
+    }
+
+    footer {
+      background: #232528;
+      color: #F4F1EA;
+    }
+
+    #liste {
+      position: fixed;
+      top: 90px;
+      right: 20px;
+      background: #F4F1EA;
+      border: 2px solid #232528;
+      padding: 5px 20px;
+      z-index: 20;
+    }
+
+    #liste[hidden] { display: none; }
+
+    input, select, textarea {
+      width: 100%;
+      max-width: 500px;
+      padding: 10px;
+      font-family: inherit;
+      font-size: 16px;
+      border: 1px solid #232528;
+      background: #F4F1EA;
+    }
+
+    .suggest-form {
+      margin-top: 30px;
+      padding: 24px;
+      background: #F4F1EA;
+      border: 2px solid #232528;
+    }
+
+    @media (max-width: 899px) {
+      .menu-toggle { display: block; }
+
+      .primary-nav {
+        display: none;
+        width: 100%;
+      }
+
+      .primary-nav.open { display: block; }
+
+      .primary-nav nav {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .dropdown {
+        display: block;
+        position: static;
+        border: 0;
+        padding: 4px 12px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 44px; }
+      .ikili, .uclu { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="kutu" style="display:flex; flex-wrap:wrap; align-items:center; gap:16px;">
+
+      <a class="logo" href="index.html">ROAM</a>
+
+      <button type="button" class="menu-toggle" aria-expanded="false">
+        Menu
+      </button>
+
+      <div class="primary-nav">
+        <nav>
+          <a href="index.html">Home</a>
+
+          <div class="has-dropdown">
+            <a href="streetfood.html">Districts &amp; Street Food ▾</a>
+
+            <ul class="dropdown">
+              <li><a href="districts.html">District stories</a></li>
+              <li><a href="streetfood.html">Street food</a></li>
+            </ul>
+          </div>
+
+          <a class="aktif" href="culture.html">Art &amp; Culture</a>
+          <a href="events.html">Events</a>
+          <a href="sounds.html">City Sounds</a>
+          <a href="explore.html">Explore</a>
+        </nav>
+      </div>
+
+      <button id="kayitButonu" onclick="listeAc()">Saved (0)</button>
+
+    </div>
+  </header>
+
+  <div id="liste" hidden></div>
+
+  <div class="kutu">
+    <h1>Art &amp; Culture</h1>
+
+    <p>In Beyoğlu, culture does not wait behind a single door. It gathers in stone facades and church windows, on market stalls and along quiet gallery walls, a few steps away from the noise of İstiklal. This is a guide to the places where the district slows down long enough to be looked at.</p>
+
+    <a class="buton" href="#rehber">Browse the guide</a>
+
+    <p>At the busiest hours, İstiklal can feel like a river that never stops: tram bells, hurried footsteps and voices crossing from every direction. A few streets away, the coloured glass of a church window holds the light in silence. Beyoğlu moves between these two moods, sometimes within the same minute.</p>
+  </div>
+
+  <hr>
+
+  <div class="kutu ikili">
+    <figure class="plaka">
+      <img src="yapı.jpeg" alt="Old building on a street corner">
+      <figcaption>Plate 01 · A corner under tram wires</figcaption>
+    </figure>
+
+    <div>
+      <h2>The memory of stone and light</h2>
+
+      <p>Some buildings ask for no attention, and receive it anyway. On this corner the paint has faded to the colour of dust and old roses, while the carved frames above the windows keep their patient order. Red flowers lean out from the sills. Below, awnings, footsteps and the curve of the tram rails belong entirely to the present.</p>
+
+      <p>Perhaps this is how Beyoğlu remembers: not by standing apart from daily life, but by letting it pass underneath, season after season.</p>
+    </div>
+  </div>
+
+  <div class="kutu">
+    <h2>Plates</h2>
+
+    <div class="uclu">
+      <figure class="plaka">
+        <img src="kilise.jpeg" alt="Church with stained glass windows">
+        <figcaption>02 · Blue glass, amber stone</figcaption>
+      </figure>
+
+      <figure class="plaka">
+        <img src="takı.jpeg" alt="Handmade flower earrings">
+        <figcaption>03 · A garden made of thread</figcaption>
+      </figure>
+
+      <figure class="plaka">
+        <img src="magnet.jpeg" alt="Souvenir shop with magnets and small towers">
+        <figcaption>04 · The city, in miniature</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="rehber" id="rehber">
+    <div class="kutu">
+
+      <h2>Where to look, where to linger</h2>
+
+      <div class="filtre">
+        <button onclick="filtrele('hepsi')">All</button>
+        <button onclick="filtrele('muze')">Museums</button>
+        <button onclick="filtrele('sergi')">Exhibitions</button>
+        <button onclick="filtrele('galeri')">Galleries</button>
+        <button onclick="filtrele('mekan')">Venues</button>
+        <button onclick="filtrele('hepsi')">Reset</button>
+      </div>
+
+      <div class="uclu">
+
+        <div class="kart muze">
+          <h3>Pera Museum</h3>
+          <p>A museum in Tepebaşı where the hurry of the avenue gives way to measured rooms, and a single canvas can hold an afternoon.</p>
+          <a class="buton" href="https://www.peramuseum.org" target="_blank">Official site</a>
+          <button class="kaydet" onclick="kaydet('Pera Museum')">Save</button>
+        </div>
+
+        <div class="kart muze">
+          <h3>Istanbul Modern</h3>
+          <p>Modern and contemporary art by the water in Tophane, where the Bosphorus is never far from the conversation.</p>
+          <a class="buton" href="https://www.istanbulmodern.org" target="_blank">Official site</a>
+          <button class="kaydet" onclick="kaydet('Istanbul Modern')">Save</button>
+        </div>
+
+        <div class="kart sergi">
+          <h3>SALT Beyoğlu</h3>
+          <p>Home to <em>Across the Seas</em> until 14 March 2027, an exhibition that follows one artist through painting, friendship and the sea.</p>
+          <a class="buton" href="https://saltonline.org/en/3085" target="_blank">Official site</a>
+          <button class="kaydet" onclick="kaydet('SALT Beyoğlu')">Save</button>
+        </div>
+
+        <div class="kart galeri">
+          <h3>İstiklal Art Gallery</h3>
+          <p>A pause along the avenue, for the visitor who prefers a small room and an unplanned encounter.</p>
+          <a class="buton" href="https://www.google.com/maps/search/?api=1&amp;query=Istiklal+Sanat+Galerisi" target="_blank">Map</a>
+          <button class="kaydet" onclick="kaydet('İstiklal Art Gallery')">Save</button>
+        </div>
+
+        <div class="kart mekan">
+          <h3>Akbank Sanat</h3>
+          <p>A cultural venue in Beyoğlu where exhibitions and performances carry the day into the evening.</p>
+          <a class="buton" href="https://www.akbanksanat.com" target="_blank">Official site</a>
+          <button class="kaydet" onclick="kaydet('Akbank Sanat')">Save</button>
+        </div>
+
+      </div>
+
+      <div class="suggest-form">
+        <h3>Suggest a place</h3>
+        <p>Know a small gallery, museum or cultural venue we should visit? Send us a suggestion.</p>
+
+        <form id="suggest-form">
+
+<div id="suggestion-list">
+  <h3>Community Suggestions</h3>
+  <div id="suggestions"></div>
+</div>
+
+
+          <p>
+            <label for="place-name">Place name</label><br>
+            <input id="place-name" name="place" type="text" required>
+          </p>
+
+          <p>
+            <label for="place-type">Type of place</label><br>
+            <select id="place-type" name="type">
+              <option>Museum</option>
+              <option>Exhibition</option>
+              <option>Gallery</option>
+              <option>Cultural venue</option>
+              <option>Other</option>
+            </select>
+          </p>
+
+          <p>
+            <label for="place-note">Why should we visit?</label><br>
+            <textarea id="place-note" name="note" rows="3"></textarea>
+          </p>
+
+          <button type="submit">Send suggestion</button>
+
+          <p id="suggest-message" aria-live="polite"></p>
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="kutu">
+    <h2>At a glance</h2>
+
+    <div class="tablo">
+      <table>
+        <tr><th>Name</th><th>Type</th><th>Area</th></tr>
+        <tr><td>Pera Museum</td><td>Museum</td><td>Tepebaşı</td></tr>
+        <tr><td>Istanbul Modern</td><td>Museum</td><td>Tophane</td></tr>
+        <tr><td>SALT Beyoğlu</td><td>Exhibition space</td><td>İstiklal</td></tr>
+        <tr><td>İstiklal Art Gallery</td><td>Gallery</td><td>İstiklal</td></tr>
+        <tr><td>Akbank Sanat</td><td>Cultural venue</td><td>Beyoğlu</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="kutu">
+    <h2>Inside the exhibitions</h2>
+
+    <p>At Salt Beyoğlu, <em>Across the Seas: Özer Kabaş and His Times</em> opens onto the world of a painter, teacher and writer who lived from 1934 to 1998. In his canvases the sea is rarely a background. It rises, darkens and breaks, carrying boats, bulls and figures that seem to have stepped out of very old stories.</p>
+
+    <p>The photographs of Sedat Pakay, once his student, bring the room back to the streets of Istanbul. Between paint and print, a city and a friendship come slowly into view.</p>
+
+    <div class="uclu">
+      <figure>
+        <img src="galeri%202.jpeg" alt="Long gallery wall with paintings">
+        <figcaption>A long wall of water and faces</figcaption>
+      </figure>
+
+      <figure>
+        <img src="tablo1.jpeg" alt="Painting of three children and a bicycle">
+        <figcaption>Özer Kabaş, The Street, 1967</figcaption>
+      </figure>
+
+      <figure>
+        <img src="tablo3.jpeg" alt="Two sea paintings">
+        <figcaption>Özer Kabaş, Sefkala Waves, 1997, and Ground Swell, 1995</figcaption>
+      </figure>
+
+      <figure>
+        <img src="tablo2.jpeg" alt="Wall with sea and bull paintings">
+        <figcaption>Myth returns with the tide</figcaption>
+      </figure>
+
+      <figure>
+        <img src="tablo%205.jpeg" alt="Photo of an old woman with a cat">
+        <figcaption>Photo: Sedat Pakay, Istanbul, 1965</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="kahve">
+    <div class="kutu ikili">
+
+      <div>
+        <h2><em>Under the lamps,<br>time slows down.</em></h2>
+
+        <p>Outside, the avenue keeps its pace: trams, shopfronts, a hundred conversations at once. Upstairs, the light falls evenly on pale wood, and the noise thins to the sound of footsteps.</p>
+
+        <p>Here the sea arrives in frames. It is dark in one, restless in another, crowded with creatures in a third. Nothing moves, yet the eye keeps travelling from wave to wave, and the city below can wait a little longer.</p>
+      </div>
+
+      <figure>
+        <img src="galeri.jpeg" alt="Visitor looking at a painting">
+        <figcaption>Inside Salt Beyoğlu</figcaption>
+      </figure>
+
+    </div>
+  </div>
+
+ 
+<div class="kutu">
+  <p>
+    As the galleries close and the evening settles over Beyoğlu,
+    the city finds a new rhythm. From live performances to
+    cultural gatherings, there is always something happening
+    after the exhibition lights go out.
+  </p>
+
+  <a href="streetfood.html">Back to Street Food →</a>
+  &nbsp;
+  <a href="events.html">Next: Events →</a>
+</div>
+</div>
+
+  <footer>
+    <div class="kutu">
+      <b>ROAM</b> · Every city has a story.<br>
+      © 2026 ROAM Magazine. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    var kayitlar = [];
+    var sonSilinen = null;
+
+    try {
+      kayitlar = JSON.parse(localStorage.getItem('roam_saved')) || [];
+    } catch (e) {}
+
+    function filtrele(tur) {
+      var kartlar = document.querySelectorAll('.kart');
+
+      for (var i = 0; i < kartlar.length; i++) {
+        if (tur == 'hepsi' || kartlar[i].classList.contains(tur)) {
+          kartlar[i].style.display = 'block';
+        } else {
+          kartlar[i].style.display = 'none';
+        }
+      }
+    }
+
+    function kaydet(isim, button) {
+
+      if (button.dataset.undo == isim && sonSilinen) {
+        kayitlar.push(sonSilinen);
+        sonSilinen = null;
+        button.removeAttribute('data-undo');
+
+        localStorage.setItem('roam_saved', JSON.stringify(kayitlar));
+        goster();
+        return;
+      }
+
+      var sira = -1;
+
+      for (var i = 0; i < kayitlar.length; i++) {
+        if (kayitlar[i].title == isim) {
+          sira = i;
+        }
+      }
+
+      if (sira == -1) {
+        kayitlar.push({
+          id: isim,
+          title: isim,
+          url: 'culture.html'
+        });
+
+        sonSilinen = null;
+
+      } else {
+        sonSilinen = kayitlar[sira];
+        kayitlar.splice(sira, 1);
+      }
+
+      localStorage.setItem('roam_saved', JSON.stringify(kayitlar));
+      goster();
+
+      if (sira !== -1) {
+        button.textContent = 'Removed · Undo';
+        button.setAttribute('data-undo', isim);
+      }
+    }
+
+    function goster() {
+      document.getElementById('kayitButonu').textContent =
+        'Saved (' + kayitlar.length + ')';
+
+      var liste = document.getElementById('liste');
+      liste.innerHTML = '';
+
+      for (var i = 0; i < kayitlar.length; i++) {
+        var satir = document.createElement('p');
+        satir.textContent = kayitlar[i].title;
+        liste.appendChild(satir);
+      }
+
+      var butonlar = document.querySelectorAll('.kaydet');
+
+      for (var j = 0; j < butonlar.length; j++) {
+        var isim = butonlar[j].parentElement.querySelector('h3').textContent;
+        var varMi = kayitlar.some(function (k) {
+          return k.title == isim;
+        });
+
+        if (butonlar[j].dataset.undo == isim && sonSilinen) {
+          butonlar[j].textContent = 'Removed · Undo';
+        } else {
+          butonlar[j].textContent = varMi ? 'Saved ✓' : 'Save';
+        }
+      }
+    }
+
+    function listeAc() {
+      var liste = document.getElementById('liste');
+      liste.hidden = !liste.hidden;
+    }
+
+    var butonlar = document.querySelectorAll('.kaydet');
+
+    butonlar.forEach(function (button) {
+      var isim = button.parentElement.querySelector('h3').textContent;
+
+      button.addEventListener('click', function () {
+        kaydet(isim, button);
+      });
+    });
+
+    var menuButton = document.querySelector('.menu-toggle');
+
+    menuButton.addEventListener('click', function () {
+      var isOpen = document.querySelector('.primary-nav').classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', isOpen);
+    });
+
+    
+var suggestForm = document.getElementById('suggest-form');
+
+var suggestions = [];
+
+try {
+  suggestions = JSON.parse(localStorage.getItem('roam_suggestions')) || [];
+} catch (e) {
+  suggestions = [];
+}
+
+function showSuggestions() {
+  var suggestionArea = document.getElementById('suggestions');
+
+  suggestionArea.innerHTML = '';
+
+  suggestions.forEach(function (item) {
+    var card = document.createElement('div');
+    card.className = 'kart';
+
+    var name = document.createElement('h3');
+    name.textContent = item.place;
+
+    var type = document.createElement('p');
+    type.textContent = 'Type: ' + item.type;
+
+    var note = document.createElement('p');
+    note.textContent = item.note;
+
+    card.appendChild(name);
+    card.appendChild(type);
+    card.appendChild(note);
+
+    suggestionArea.appendChild(card);
+  });
+}
+
+suggestForm.addEventListener('submit', function (e) {
+  e.preventDefault();
+
+  var place = document.getElementById('place-name').value;
+  var type = document.getElementById('place-type').value;
+  var note = document.getElementById('place-note').value;
+
+  var newSuggestion = {
+    place: place,
+    type: type,
+    note: note
+  };
+
+  suggestions.push(newSuggestion);
+
+  localStorage.setItem(
+    'roam_suggestions',
+    JSON.stringify(suggestions)
+  );
+
+  showSuggestions();
+
+  document.getElementById('suggest-message').textContent =
+    'Thank you! Your suggestion has been saved.';
+
+  suggestForm.reset();
+});
+
+showSuggestions();
+
+
+    goster();
+  </script>
+
+</body>
+</html>
