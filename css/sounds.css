@@ -1,0 +1,472 @@
+
+:root {
+    --paper: #EDE9E0;
+    --card: #F5F1E8;
+    --ink: #242426;
+    --terra: #A65D47;
+    --indigo: #21066B;
+    --line: #292929;
+    --muted: #554D45;
+    --font-head: "Fraunces", Georgia, serif;
+    --font-body: "Source Sans 3", Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-bottom: 80px;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+}
+
+a {
+    color: inherit;
+}
+
+.site-header {
+    min-height: 62px;
+    padding: 10px max(5%, calc((100% - 1180px) / 2));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    border-bottom: 2px solid var(--line);
+    background: var(--paper);
+}
+
+.logo {
+    font-family: var(--font-head);
+    font-size: 27px;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.desktop-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 18px;
+}
+
+.desktop-nav a {
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.desktop-nav a:hover,
+.desktop-nav a.active {
+    color: var(--terra);
+}
+
+.desktop-nav .active {
+    border-bottom: 2px solid var(--terra);
+    padding-bottom: 4px;
+}
+
+.saved-count {
+    padding: 9px 13px;
+    border: 2px solid var(--line);
+    box-shadow: 4px 4px 0 var(--line);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.mobile-menu {
+    display: none;
+}
+
+.sounds-hero {
+    padding: 48px max(5%, calc((100% - 1180px) / 2)) 52px;
+    border-bottom: 2px solid var(--line);
+}
+
+.eyebrow {
+    color: var(--terra);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.sounds-hero h1 {
+    margin: 14px 0 10px;
+    font-family: var(--font-head);
+    font-size: clamp(64px, 8vw, 94px);
+    line-height: 1.05;
+}
+
+.hero-description {
+    max-width: 720px;
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.mood-section {
+    max-width: 1240px;
+    margin: auto;
+    padding: 52px 30px 64px;
+}
+
+.mood-section h2,
+.player-section h2 {
+    margin: 12px 0 18px;
+    font-family: var(--font-head);
+    font-size: clamp(32px, 4vw, 40px);
+    line-height: 1.15;
+}
+
+.mood-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+.mood-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 20px;
+    border: 2px solid var(--line);
+    background: var(--card);
+}
+
+.mood-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border: 2px solid var(--line);
+    margin-bottom: 15px;
+}
+
+.mood-card .eyebrow {
+    margin: 0 0 7px;
+}
+
+.mood-card h3 {
+    margin: 7px 0;
+    font-family: var(--font-head);
+    font-size: 21px;
+    line-height: 1.25;
+}
+
+.mood-card > p:not(.eyebrow) {
+    margin: 5px 0 12px;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.55;
+}
+
+.song-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 5px 0 20px;
+    border: 1px solid #C7BBAA;
+}
+
+.song-list a {
+    display: block;
+    padding: 10px 9px;
+    border-bottom: 1px solid #C7BBAA;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.35;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.song-list a:last-child {
+    border-bottom: none;
+}
+
+.song-list a:hover,
+.song-list a:focus-visible {
+    color: var(--terra);
+    background: #E8DFD2;
+    text-decoration: underline;
+}
+
+.save-button {
+    align-self: flex-start;
+    margin-top: auto;
+    min-width: 65px;
+    padding: 9px 16px;
+    border: 2px solid var(--line);
+    background: var(--paper);
+    box-shadow: 4px 4px 0 var(--line);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.save-button:hover {
+    background: var(--ink);
+    color: white;
+}
+
+.save-button.saved {
+    background: var(--terra);
+    color: white;
+}
+
+.player-section {
+    padding: 52px max(5%, calc((100% - 1180px) / 2));
+    background: var(--indigo);
+    color: var(--paper);
+}
+
+.player-section h2 {
+    color: var(--paper);
+}
+
+.player-section .eyebrow {
+    color: #D9A08C;
+}
+
+.player-section > p:last-child {
+    max-width: 700px;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.bottom-player {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    min-height: 60px;
+    padding: 10px 22px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-top: 2px solid var(--terra);
+    background: #252629;
+    color: white;
+    font-size: 14px;
+}
+
+.player-button {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+    color: white;
+    font-size: 16px;
+    text-decoration: none;
+}
+
+.bottom-player strong {
+    color: #D9A08C;
+    font-weight: 400;
+}
+
+.bottom-navigation {
+    min-height: 80px;
+    padding: 20px max(5%, calc((100% - 1180px) / 2));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.keep-going {
+    font-family: "Caveat", cursive;
+    font-size: 20px;
+    font-style: italic;
+}
+
+.bottom-navigation a {
+    color: var(--terra);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.site-footer {
+    padding: 23px max(5%, calc((100% - 1180px) / 2));
+    background: #252629;
+    color: white;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.site-footer p {
+    margin: 3px 0;
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .site-header {
+        padding: 10px 24px;
+    }
+
+    .desktop-nav {
+        gap: 10px;
+    }
+
+    .desktop-nav a {
+        font-size: 13px;
+    }
+
+    .mood-section {
+        padding: 48px 24px 55px;
+    }
+
+    .mood-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .mood-card {
+        padding: 20px;
+    }
+
+    .mood-card h3 {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 767px) {
+    .site-header {
+        min-height: 60px;
+        padding: 9px 18px;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    .desktop-nav {
+        display: none;
+    }
+
+    .mobile-menu {
+        display: block;
+        position: relative;
+    }
+
+    .mobile-menu summary {
+        padding: 8px 12px;
+        border: 2px solid var(--line);
+        box-shadow: 3px 3px 0 var(--line);
+        font-size: 14px;
+        font-weight: 700;
+        list-style: none;
+        cursor: pointer;
+    }
+
+    .mobile-menu summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .mobile-menu nav {
+        position: absolute;
+        top: calc(100% + 12px);
+        right: 0;
+        z-index: 20;
+        width: 230px;
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        border: 2px solid var(--line);
+        background: var(--card);
+        box-shadow: 4px 4px 0 var(--line);
+    }
+
+    .mobile-menu nav a {
+        padding: 11px;
+        border-bottom: 1px solid #D2C8B8;
+        font-size: 15px;
+        text-decoration: none;
+    }
+
+    .mobile-menu nav a.active {
+        color: var(--terra);
+        font-weight: 700;
+    }
+
+    .sounds-hero {
+        padding: 40px 18px;
+    }
+
+    .sounds-hero h1 {
+        font-size: clamp(48px, 12vw, 64px);
+    }
+
+    .hero-description {
+        font-size: 16px;
+    }
+
+    .mood-section {
+        padding: 40px 18px 48px;
+    }
+
+    .mood-section h2,
+    .player-section h2 {
+        font-size: 32px;
+    }
+
+    .mood-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .mood-card {
+        padding: 16px;
+    }
+
+    .mood-card h3 {
+        font-size: 22px;
+    }
+
+    .song-list a {
+        font-size: 15px;
+    }
+
+    .player-section {
+        padding: 40px 18px;
+    }
+
+    .bottom-player {
+        min-height: 54px;
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+
+    .bottom-navigation {
+        min-height: 65px;
+        padding: 16px 18px;
+    }
+
+    .site-footer {
+        padding: 20px 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
