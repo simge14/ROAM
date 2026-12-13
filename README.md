@@ -114,7 +114,7 @@ ROAM adopts a modern editorial aesthetic inspired by independent travel magazine
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/USERNAME/ROAM.git
+git clone https://github.com/simge14/ROAM.git
 ```
 
 **2. Navigate to the project directory**
