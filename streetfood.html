@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Street Food — ROAM | Digital City Magazine</title>
+  <meta name="description" content="Short street food stories from Beyoğlu, Istanbul.">
+
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Fraunces:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --paper: #EDE7DD;
+      --card: #F4F1EA;
+      --ink: #232528;
+      --line: #C9C4B8;
+      --roam: #9C4A32;
+      --roam-tint: #D98F70;
+      --wine: #540831;
+      --font-head: 'Fraunces', Georgia, serif;
+      --font-body: 'Source Sans 3', sans-serif;
+      --font-hand: 'Caveat', cursive;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-head);
+      line-height: 1.15;
+    }
+
+    a { color: var(--roam); }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    .site-header { border-bottom: 2px solid var(--ink); }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 14px;
+      padding-bottom: 14px;
+    }
+
+    .brand {
+      font-family: var(--font-head);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-list {
+      display: flex;
+      gap: 22px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-list a {
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .nav-list a.active {
+      color: var(--roam);
+      border-bottom: 3px solid var(--roam);
+    }
+
+    .has-dropdown { position: relative; }
+
+    .dropdown {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 190px;
+      list-style: none;
+      padding: 10px 16px;
+      margin: 0;
+      background-color: var(--card);
+      border: 2px solid var(--ink);
+      z-index: 10;
+    }
+
+    .has-dropdown:hover .dropdown,
+    .has-dropdown:focus-within .dropdown { display: block; }
+
+    .menu-toggle { display: none; }
+
+    .btn,
+    .menu-toggle {
+      min-height: 44px;
+      padding: 8px 18px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      color: var(--ink);
+      background-color: transparent;
+      border: 2px solid var(--ink);
+      cursor: pointer;
+    }
+
+    .btn { box-shadow: 4px 4px 0 var(--ink); }
+
+    .page-hero {
+      background-color: var(--wine);
+      color: var(--card);
+      padding: 56px 0 40px;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      max-width: 14em;
+      margin: 0 0 16px;
+    }
+
+    .hero-lead { max-width: 50ch; }
+
+    .eyebrow {
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--roam);
+      margin: 0;
+    }
+
+    .page-hero .eyebrow { color: var(--roam-tint); }
+
+    .street-food-section { padding: 32px 0; }
+
+    .food-card {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--card);
+      border: 2px solid var(--ink);
+    }
+
+    .food-card img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+    }
+
+    .food-card img.focus-low { object-position: center 75%; }
+
+    .food-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      flex: 1;
+      padding: 22px;
+    }
+
+    .food-text .btn { margin-top: auto; }
+
+    .food-card.big {
+      display: grid;
+      grid-template-columns: 55% 45%;
+      box-shadow: 8px 8px 0 var(--ink);
+      margin-bottom: 28px;
+    }
+
+    .food-card.big img { height: 560px; }
+
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .food-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0 0 22px;
+    }
+
+    .pend {
+      border: 1px dashed var(--roam);
+      color: var(--roam);
+      font-size: 0.875rem;
+      padding: 2px 8px;
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 16px;
+    }
+
+    th {
+      background-color: var(--ink);
+      color: var(--card);
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .page-next-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding-top: 20px;
+      padding-bottom: 40px;
+    }
+
+    .back-link {
+      font-family: var(--font-hand);
+      font-size: 1.4rem;
+    }
+
+    .next-link {
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .site-footer {
+      background-color: var(--ink);
+      color: var(--card);
+      padding: 16px 0;
+    }
+
+    .saved-panel {
+      position: fixed;
+      top: 80px;
+      right: 16px;
+      padding: 8px 20px;
+      background-color: var(--card);
+      border: 2px solid var(--ink);
+      z-index: 20;
+    }
+
+    .saved-panel[hidden] { display: none; }
+
+    @media (max-width: 899px) {
+      .menu-toggle { display: block; }
+      .primary-nav { display: none; width: 100%; order: 5; }
+      .primary-nav.open { display: block; }
+      .nav-list { flex-direction: column; gap: 10px; }
+      .dropdown { display: block; position: static; border: 0; }
+    }
+
+    @media (max-width: 767px) {
+      .food-card.big,
+      .food-grid { grid-template-columns: 1fr; }
+
+      .food-card img,
+      .food-card.big img { height: 380px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">ROAM</a>
+
+      <button type="button" class="menu-toggle" aria-expanded="false">Menu</button>
+
+      <nav class="primary-nav">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li class="has-dropdown">
+            <a href="streetfood.html" class="active">Districts &amp; Street Food &#9662;</a>
+            <ul class="dropdown">
+              <li><a href="districts.html">District stories</a></li>
+              <li><a href="streetfood.html">Street food</a></li>
+            </ul>
+          </li>
+          <li><a href="culture.html">Art &amp; Culture</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="sounds.html">City Sounds</a></li>
+          <li><a href="explore.html">Explore</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="btn" id="open-saved">Saved (0)</button>
+    </div>
+  </header>
+
+  <div class="saved-panel" id="saved-panel" hidden></div>
+
+  <main>
+
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Street food</p>
+        <h1>The Beyoğlu table, eaten standing up</h1>
+        <p class="hero-lead">Istanbul has always eaten on its feet. From the first simit of the morning to the last stuffed mussel at night, its street food is quick, generous and deeply familiar.</p>
+      </div>
+    </section>
+
+    <section class="street-food-section">
+      <div class="container">
+
+        <div class="food-filters">
+          <button type="button" class="btn" onclick="filterFood('all')">All</button>
+          <button type="button" class="btn" onclick="filterFood('savory')">Savory</button>
+          <button type="button" class="btn" onclick="filterFood('sweet')">Sweet</button>
+          <button type="button" class="btn" onclick="filterFood('drink')">Drinks</button>
+        </div>
+
+        <article class="food-card big food-item savory">
+          <img src="doner.jpeg" alt="Cook serving döner behind a window">
+          <div class="food-text">
+            <p class="eyebrow">Street food · No. 1</p>
+            <h2>Döner</h2>
+            <p>Few dishes are as closely tied to Turkish cooking as döner. Seasoned meat is stacked on a vertical spit and turned slowly before the heat, so that the outside browns while the inside stays tender. It is shaved thin and served over rice, folded into bread or rolled in a dürüm: a full meal or a quick bite, as the day allows.</p>
+            <p><strong>Where to find it:</strong> Takeaway döner windows around Beyoğlu</p>
+            <button type="button" class="btn save-btn" data-title="Döner">Save</button>
+          </div>
+        </article>
+
+        <div class="food-grid">
+
+          <article class="food-card food-item savory">
+            <img src="simit.jpeg" alt="Woman wrapping a simit inside a red cart">
+            <div class="food-text">
+              <p class="eyebrow">Street food · No. 2</p>
+              <h3>Simit</h3>
+              <p>A ring of dough, a dip in grape molasses, a generous coat of sesame and a hot oven: simit asks for little and gives a great deal. Crisp outside and soft within, it is Istanbul's everyday breakfast, at its best with a glass of tea or a piece of white cheese.</p>
+              <button type="button" class="btn save-btn" data-title="Simit">Save</button>
+            </div>
+          </article>
+
+          <article class="food-card food-item sweet">
+            <img src="lokum.jpeg" alt="Trays of lokum in a shop window">
+            <div class="food-text">
+              <p class="eyebrow">Sweet · No. 3</p>
+              <h3>Lokum</h3>
+              <p>Known abroad as Turkish delight, lokum begins simply, with sugar and starch. Then come the variations: rose and lemon, pistachio and hazelnut, pomegranate rolls and coconut coats. Offered beside coffee or boxed as a gift, it is the sweet language of Turkish hospitality.</p>
+              <button type="button" class="btn save-btn" data-title="Lokum">Save</button>
+            </div>
+          </article>
+
+          <article class="food-card food-item savory">
+            <img src="kestane.jpeg" alt="Boy reaching up to a chestnut and corn cart">
+            <div class="food-text">
+              <p class="eyebrow">Street food · No. 4</p>
+              <h3>Roasted chestnuts</h3>
+              <p>When the weather turns, chestnuts take their place on the city's carts. Scored and roasted until the shells open, they are soft, faintly sweet and best eaten warm from a paper bag. In Istanbul, their smell is one of the first signs of winter.</p>
+              <button type="button" class="btn save-btn" data-title="Chestnuts">Save</button>
+            </div>
+          </article>
+
+          <article class="food-card food-item savory">
+            <img src="mısır.jpeg" alt="Seller behind rows of grilled corn and chestnuts">
+            <div class="food-text">
+              <p class="eyebrow">Street food · No. 5</p>
+              <h3>Corn on the cob</h3>
+              <p>Boiled or grilled over embers, corn is the street's most unpretentious pleasure. A pinch of salt is all it needs. The charred kernels carry a smoky sweetness that belongs to long walks and unhurried evenings.</p>
+              <button type="button" class="btn save-btn" data-title="Corn">Save</button>
+            </div>
+          </article>
+
+          <article class="food-card food-item sweet">
+            <img src="dondurma.jpeg" class="focus-low" alt="Girl holding a cone beside an ice cream stand">
+            <div class="food-text">
+              <p class="eyebrow">Sweet · No. 6</p>
+              <h3>Maraş ice cream</h3>
+              <p>Thick, chewy and slow to melt, Maraş-style dondurma owes its character to salep and, often, mastic. It can be stretched, lifted and even cut with a knife. Vendors turn serving it into a playful performance that is as much a tradition as the flavour.</p>
+              <button type="button" class="btn save-btn" data-title="Dondurma">Save</button>
+            </div>
+          </article>
+
+          <article class="food-card food-item drink">
+            <img src="meyve.jpeg" class="focus-low" alt="Boy standing behind oranges, coconuts and pomegranates">
+            <div class="food-text">
+              <p class="eyebrow">Drink · No. 7</p>
+              <h3>Fresh juice</h3>
+              <p>Orange for brightness, pomegranate for depth. Pressed to order, the two are Istanbul's favourite pause between streets. Pomegranate juice, tart and ruby red, is the taste of autumn and winter in a single glass.</p>
+              <p><strong>Where to find it:</strong> Galata Konak Café</p>
+              <button type="button" class="btn save-btn" data-title="Fresh juice">Save</button>
+            </div>
+          </article>
+
+        </div>
+
+        <article class="food-card big food-item savory">
+          <img src="satıcı.jpeg" alt="Street seller with a tray of mussels and lemons">
+          <div class="food-text">
+            <p class="eyebrow">Street food · No. 8</p>
+            <h2>Midye dolma</h2>
+            <p>One of Istanbul's great standing feasts, midye dolma is a mussel filled with spiced rice and served in its own shell. A squeeze of lemon, one mouthful, and the next is already being opened. It is rarely counted until the end, and the number is usually higher than planned.</p>
+            <p><strong>Where to find it:</strong> Pavement stands around İstiklal and Beyoğlu</p>
+            <button type="button" class="btn save-btn" data-title="Stuffed mussels">Save</button>
+          </div>
+        </article>
+
+        <h2>Where to eat</h2>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Dish</th><th>What we saw</th><th>Link</th></tr>
+            <tr><td>Döner</td><td>A takeaway window</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=doner+Beyoglu" target="_blank">Map</a></td></tr>
+            <tr><td>Simit, chestnuts, corn</td><td>Red carts</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=kestane+Istiklal" target="_blank">Map</a></td></tr>
+            <tr><td>Lokum</td><td>A shop window</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=lokum+Beyoglu" target="_blank">Map</a></td></tr>
+            <tr><td>Dondurma</td><td>A stand near Kuledibi Pilavcısı</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=dondurma+Galata" target="_blank">Map</a></td></tr>
+            <tr><td>Fresh juice</td><td>Galata Konak Café</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=Galata+Konak+Cafe" target="_blank">Map</a></td></tr>
+            <tr><td>Stuffed mussels</td><td>A folding tray on the pavement</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=midye+dolma+Beyoglu" target="_blank">Map</a></td></tr>
+          </table>
+        </div>
+
+      </div>
+    </section>
+
+<nav class="page-next">
+  <div class="container page-next-inner">
+    <p>
+      Beyond the food stalls and familiar street flavours,
+      Beyoğlu has another side waiting to be discovered:
+      its historic buildings, galleries and cultural spaces.
+    </p>
+
+    <a href="index.html" class="back-link">keep going →</a>
+    <a href="culture.html" class="next-link">Next: Art &amp; Culture →</a>
+  </div>
+</nav>
+
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>ROAM</strong> · Every city has a story.<br>&copy; 2026 ROAM Magazine. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    var saved = [];
+    var lastRemoved = null;
+
+    try {
+      saved = JSON.parse(localStorage.getItem('roam_saved')) || [];
+    } catch (e) {}
+
+    var buttons = document.querySelectorAll('.save-btn');
+    var panel = document.getElementById('saved-panel');
+    var openButton = document.getElementById('open-saved');
+
+    function isSaved(title) {
+      return saved.some(function (item) {
+        return item.title === title;
+      });
+    }
+
+    function update() {
+      openButton.textContent = 'Saved (' + saved.length + ')';
+      panel.innerHTML = saved.length ? '' : '<p>Nothing saved yet.</p>';
+
+      saved.forEach(function (item) {
+        var line = document.createElement('p');
+        line.textContent = item.title;
+        panel.appendChild(line);
+      });
+
+      buttons.forEach(function (button) {
+        if (button.dataset.undo && lastRemoved && button.dataset.undo === lastRemoved.title) {
+          button.textContent = 'Removed · Undo';
+        } else {
+          button.textContent = isSaved(button.dataset.title) ? 'Saved ✓' : 'Save';
+        }
+      });
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        var title = button.dataset.title;
+
+        if (button.dataset.undo && lastRemoved && button.dataset.undo === title) {
+          saved.push(lastRemoved);
+          lastRemoved = null;
+          button.dataset.undo = '';
+
+          try {
+            localStorage.setItem('roam_saved', JSON.stringify(saved));
+          } catch (e) {}
+
+          update();
+          return;
+        }
+
+        if (isSaved(title)) {
+          lastRemoved = {
+            id: title,
+            title: title,
+            url: 'streetfood.html'
+          };
+
+          saved = saved.filter(function (item) {
+            return item.title !== title;
+          });
+        } else {
+          saved.push({
+            id: title,
+            title: title,
+            url: 'streetfood.html'
+          });
+
+          lastRemoved = null;
+        }
+
+        try {
+          localStorage.setItem('roam_saved', JSON.stringify(saved));
+        } catch (e) {}
+
+        update();
+
+        if (lastRemoved && lastRemoved.title === title) {
+          button.textContent = 'Removed · Undo';
+          button.dataset.undo = title;
+        } else {
+          button.dataset.undo = '';
+        }
+      });
+    });
+
+    openButton.addEventListener('click', function () {
+      panel.hidden = !panel.hidden;
+    });
+
+    function filterFood(type) {
+      var foods = document.querySelectorAll('.food-item');
+
+      foods.forEach(function (food) {
+        food.style.display =
+          type === 'all' || food.classList.contains(type) ? '' : 'none';
+      });
+    }
+
+    var menuButton = document.querySelector('.menu-toggle');
+
+    menuButton.addEventListener('click', function () {
+      var isOpen = document.querySelector('.primary-nav').classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', isOpen);
+    });
+
+    update();
+  </script>
+
+</body>
+</html>
