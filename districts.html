@@ -6,17 +6,573 @@
   <title>Districts &amp; Street Food — ROAM | Digital City Magazine</title>
   <meta name="description" content="Explore Beyoğlu street by street: district stories, historic buildings, local shopkeepers, and street food in Istanbul.">
 
-  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 
-  
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/districts.css">
-  <link rel="stylesheet" href="../css/responsive.css">
+  <style>
+    :root {
+      --paper: #EDE7DD;      
+      --paper-2: #E6E2D6;     
+      --card: #F4F1EA;        
 
-  <script src="../js/main.js" defer></script>
+      --ink: #232528;         
+      --muted: #543F3C;      
+      --line: #C9C4B8;       
+
+      --terra: #9C4A32;       
+      --terra-tint: #D98F70;  
+
+      --espresso: #38210C;
+      --wine: #540831;
+      --indigo: #1D0466;
+
+      --font-head: 'Fraunces', Georgia, serif;
+      --font-body: 'Source Sans 3', system-ui, sans-serif;
+      --font-hand: 'Caveat', cursive;
+
+      --w: 1180px;
+      --gap: 24px;
+      --border: 2px solid var(--ink);
+      --shadow: 8px 8px 0 var(--ink);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 18px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+    }
+
+    .skip-link:focus {
+      position: static;
+      display: inline-block;
+      padding: 10px 16px;
+      background-color: var(--terra);
+      color: var(--card);
+    }
+
+    .container {
+      max-width: var(--w);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      background-color: var(--terra);
+      color: var(--card);
+      border: 2px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink);
+      padding: 10px 20px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      transform: translate(2px, 2px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .btn.alt {
+      background-color: transparent;
+      color: var(--ink);
+    }
+
+    .pend {
+      display: inline-block;
+      border: 1px dashed var(--terra);
+      color: var(--terra);
+      font-size: 0.875rem; 
+      padding: 2px 8px;
+    }
+
+    /* Header & Navigation */
+    .site-header {
+      background-color: var(--paper);
+      border-bottom: 2px solid var(--ink);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 76px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .brand-name {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 1.75rem;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-sub {
+      font-family: var(--font-body);
+      font-size: 0.875rem; 
+      color: var(--muted);
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-list > li {
+      position: relative;
+    }
+
+    .nav-list a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 3px solid transparent;
+    }
+
+    .nav-list a:hover,
+    .nav-list a:focus-visible {
+      color: var(--terra);
+    }
+
+    .nav-list a.active {
+      color: var(--terra);
+      border-bottom-color: var(--terra);
+    }
+
+    .dropdown {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 210px;
+      background-color: var(--card);
+      border: 2px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink);
+      list-style: none;
+      margin: 0;
+      padding: 6px 0;
+      z-index: 60;
+    }
+
+    .has-dropdown:hover .dropdown,
+    .has-dropdown:focus-within .dropdown {
+      display: block;
+    }
+
+    .dropdown a {
+      display: flex;
+      width: 100%;
+      padding: 8px 16px;
+      border-bottom: 0;
+    }
+
+    .dropdown a:hover {
+      background-color: var(--paper-2);
+      color: var(--terra);
+    }
+
+    .saved-btn {
+      padding: 8px 14px;
+      font-size: 0.875rem;
+    }
+
+    .menu-toggle {
+      display: none;
+      min-height: 44px;
+      padding: 8px 14px;
+      background: transparent;
+      border: 2px solid var(--ink);
+      font-family: var(--font-body);
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    /* Hero & Editorial Sections */
+    .page-hero {
+      padding: 60px 0 48px;
+      border-bottom: 2px solid var(--ink);
+      background-color: var(--paper-2);
+    }
+
+    .eyebrow {
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--terra);
+      margin: 0 0 12px;
+    }
+
+    .page-hero h1 {
+      font-family: var(--font-head);
+      font-size: clamp(2.25rem, 5vw, 3.5rem);
+      line-height: 1.1;
+      margin: 0 0 16px;
+    }
+
+    .hero-lead {
+      font-size: 1.25rem;
+      color: var(--muted);
+      max-width: 55ch;
+      margin: 0 0 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .district-section {
+      padding: 64px 0;
+    }
+
+    .story-long {
+      max-width: 72ch;
+      margin: 0 auto 64px;
+    }
+
+    .story-long p {
+      margin-bottom: 1.5rem;
+    }
+
+    /* Gallery & Filter Controls */
+    .gallery-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 36px;
+    }
+
+    .gallery-toolbar h3 {
+      font-family: var(--font-head);
+      font-size: 1.75rem;
+      margin: 0;
+    }
+
+    .filter-bar,
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .filter-btn {
+      min-height: 40px;
+      padding: 6px 16px;
+      background-color: var(--card);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      font-family: var(--font-body);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .reset-btn {
+      min-height: 40px;
+      padding: 6px 14px;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 32px;
+    }
+
+    .photo-card {
+      margin: 0;
+      background-color: var(--card);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .photo-card[hidden] {
+      display: none;
+    }
+
+    .photo-frame {
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      border-bottom: 2px solid var(--ink);
+      background-color: var(--paper-2);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .grid-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .photo-story {
+      padding: 20px 18px 24px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .story-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--terra);
+      margin-bottom: 6px;
+    }
+
+    .photo-story h4 {
+      font-family: var(--font-head);
+      font-size: 1.35rem;
+      margin: 0 0 10px;
+      line-height: 1.25;
+    }
+
+    .photo-story p {
+      font-size: 0.95rem;
+      margin: 0 0 16px;
+      color: var(--muted);
+    }
+
+    .hand-note {
+      margin-top: auto;
+      font-family: var(--font-hand);
+      font-size: 1.35rem;
+      color: var(--espresso);
+    }
+
+    /* Filtered Editorial Layout */
+    .photo-grid.is-filtered {
+      grid-template-columns: 1fr;
+    }
+
+    .photo-grid.is-filtered .photo-card:not([hidden]) {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+    }
+
+    .photo-grid.is-filtered .photo-card.is-reverse:not([hidden]) .photo-frame {
+      order: 2;
+      border-left: 2px solid var(--ink);
+    }
+
+    .photo-grid.is-filtered .photo-frame {
+      border-bottom: 0;
+      border-right: 2px solid var(--ink);
+    }
+
+    .photo-grid.is-filtered .grid-caption {
+      display: none;
+    }
+
+    /* Page Next Navigation */
+    .page-next {
+      border-top: 2px solid var(--ink);
+      padding: 32px 0;
+      background-color: var(--paper-2);
+    }
+
+    .page-next-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .back-link,
+    .next-link {
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .back-link:hover,
+    .next-link:hover {
+      color: var(--terra);
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--ink);
+      color: var(--paper);
+      padding-top: 48px;
+      border-top: 2px solid var(--ink);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 32px;
+      padding-bottom: 36px;
+    }
+
+    .footer-logo {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 1.75rem;
+      letter-spacing: 0.04em;
+      color: var(--paper);
+      text-decoration: none;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+
+    .footer-tagline {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      color: var(--line);
+      max-width: 44ch;
+      margin: 0;
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px 24px;
+    }
+
+    .footer-nav a {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--paper);
+      text-decoration: none;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .footer-nav a:hover,
+    .footer-nav a:focus-visible {
+      color: var(--terra-tint);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--muted);
+      padding: 20px 0 28px;
+    }
+
+    .footer-bottom p {
+      font-family: var(--font-body);
+      font-size: 0.875rem; 
+      color: var(--line);
+      margin: 0;
+    }
+
+    @media (max-width: 899px) {
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .primary-nav {
+        display: none;
+      }
+
+      .primary-nav.is-open {
+        display: block;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background-color: var(--paper);
+        border-bottom: 2px solid var(--ink);
+        padding: 16px 28px;
+      }
+
+      .primary-nav.is-open .nav-list {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .photo-grid.is-filtered .photo-card:not([hidden]) {
+        grid-template-columns: 1fr;
+      }
+
+      .photo-grid.is-filtered .photo-frame {
+        border-right: 0;
+        border-bottom: 2px solid var(--ink);
+      }
+
+      .photo-grid.is-filtered .photo-card.is-reverse:not([hidden]) .photo-frame {
+        order: 0;
+        border-left: 0;
+      }
+    }
+  </style>
 </head>
 <body data-page="districts" data-base="../">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -115,7 +671,6 @@
               </div>
             </figure>
 
-           
             <figure class="photo-card" data-cat="people">
               <div class="photo-frame">
                 <img src="../images/districts/tramvaydede.jpeg" alt="Elderly passenger wearing a knit cap seated inside the wooden-framed window of the nostalgic red tram" width="768" height="1024" loading="lazy">
@@ -132,7 +687,6 @@
               </div>
             </figure>
 
-            
             <figure class="photo-card" data-cat="people">
               <div class="photo-frame">
                 <img src="../images/districts/biletalankadın.jpeg" alt="Passenger leaning from the wooden doorway of the red tram along İstiklal Caddesi" width="768" height="1024" loading="lazy">
@@ -213,7 +767,6 @@
               </div>
             </figure>
 
-            
             <figure class="photo-card" data-cat="streets">
               <div class="photo-frame">
                 <img src="../images/districts/kedi.jpeg" alt="Tabby and white street cat looking upward beside a dark wooden doorway in Beyoğlu" width="768" height="1024" loading="lazy">
@@ -246,7 +799,6 @@
               </div>
             </figure>
 
-         
             <figure class="photo-card" data-cat="streets">
               <div class="photo-frame">
                 <img src="../images/districts/elyapımı.jpeg" alt="Rows of colorful handmade crocheted floral and fruit earrings displayed on a street stall board" width="768" height="1024" loading="lazy">
@@ -279,7 +831,6 @@
               </div>
             </figure>
 
-       
             <figure class="photo-card" data-cat="people">
               <div class="photo-frame">
                 <img src="../images/districts/ödevcocuk.jpeg" alt="Young student holding a tablet while standing on the cobblestone square beside Galata Tower" width="768" height="1024" loading="lazy">
@@ -316,7 +867,6 @@
       </div>
     </section>
 
-  
     <section id="street-food" class="street-food-section">
     </section>
 
@@ -327,7 +877,6 @@
       </div>
     </nav>
   </main>
-
 
   <footer id="site-footer" class="site-footer">
     <div class="container footer-inner">
@@ -360,6 +909,15 @@
       var resetBtn = document.getElementById('reset');
       var emptyMsg = document.getElementById('empty');
       var cards = gallery ? gallery.querySelectorAll('.photo-card') : [];
+      var menuToggle = document.querySelector('.menu-toggle');
+      var primaryNav = document.getElementById('primary-nav');
+
+      if (menuToggle && primaryNav) {
+        menuToggle.addEventListener('click', function () {
+          var isOpen = primaryNav.classList.toggle('is-open');
+          menuToggle.setAttribute('aria-expanded', isOpen);
+        });
+      }
 
       function applyFilter(filterValue) {
         if (!gallery) return;
@@ -405,3 +963,5 @@
       }
     });
   </script>
+</body>
+</html>
