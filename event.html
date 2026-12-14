@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROAM — Events in Beyoğlu | December 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #EDE7DD;
+      --paper-2: #E6E2D6;
+      --card: #F4F1EA;
+      --ink: #232528;
+      --muted: #543F3C;
+      --line: #C9C4B8;
+      --terra: #9C4A32;
+      --terra-tint: #D98F70;
+      --espresso: #38210C;
+      --wine: #540831;
+      --indigo: #1D0466;
+      --font-head: 'Fraunces', Georgia, serif;
+      --font-body: 'Source Sans 3', system-ui, sans-serif;
+      --font-hand: 'Caveat', cursive;
+      --w: 1180px;
+      --gap: 24px;
+      --border: 2px solid var(--ink);
+      --shadow: 8px 8px 0 var(--ink);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      font-size: 18px;
+      line-height: 1.6;
+      background-color: var(--paper);
+      color: var(--ink);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+    }
+
+    .skip-link:focus {
+      position: fixed;
+      left: 12px;
+      top: 12px;
+      z-index: 100;
+      background: var(--terra);
+      color: var(--card);
+      padding: 10px 14px;
+      border: var(--border);
+    }
+
+    .container {
+      width: min(100% - 56px, var(--w));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      background-color: var(--card);
+      border-bottom: var(--border);
+      padding-block: 16px;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+      min-height: 44px;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 1.75rem;
+    }
+
+    .brand-sub {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .main-nav a,
+    .dropdown-trigger {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      background: none;
+      border: 0;
+      font-family: inherit;
+      font-size: inherit;
+      cursor: pointer;
+    }
+
+    .main-nav a.active {
+      color: var(--terra);
+      border-bottom: 3px solid var(--terra);
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 190px;
+      background: var(--card);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      z-index: 20;
+      list-style: none;
+    }
+
+    .dropdown:hover .dropdown-menu,
+    .dropdown:focus-within .dropdown-menu,
+    .dropdown.open .dropdown-menu {
+      display: block;
+    }
+
+    .dropdown-menu a {
+      padding: 10px 14px;
+      width: 100%;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 18px;
+      background-color: var(--terra);
+      color: var(--card);
+      border: var(--border);
+      box-shadow: 5px 5px 0 var(--ink);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translate(2px, 2px);
+    }
+
+    .btn.alt {
+      background-color: transparent;
+      color: var(--ink);
+    }
+
+    .btn.small {
+      min-height: 40px;
+      padding: 8px 14px;
+      font-size: 0.92rem;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .card {
+      background-color: var(--card);
+      border: var(--border);
+    }
+
+    .eyebrow {
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--terra);
+      margin-bottom: 8px;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-head);
+      line-height: 1.12;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: clamp(1.85rem, 3.4vw, 2.75rem);
+      margin-bottom: 18px;
+    }
+
+    .page-main {
+      padding-block: 36px 56px;
+    }
+
+    .events-hero,
+    .schedule-section,
+    .events-grid-section {
+      padding-block: 40px;
+      border-bottom: var(--border);
+    }
+
+    .events-hero {
+      padding-top: 8px;
+    }
+
+    .hero-top {
+      margin-bottom: 28px;
+    }
+
+    .hero-lead {
+      max-width: 64ch;
+      color: var(--muted);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .filter-btn {
+      min-height: 44px;
+      padding: 8px 16px;
+      background-color: var(--card);
+      color: var(--ink);
+      border: var(--border);
+      box-shadow: 4px 4px 0 var(--ink);
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.is-active {
+      background-color: var(--ink);
+      color: var(--card);
+    }
+
+    .schedule-table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: var(--card);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      font-size: 15.5px;
+    }
+
+    .schedule-table thead th {
+      background-color: var(--ink);
+      color: var(--card);
+      text-align: left;
+      padding: 13px 16px;
+      font-weight: 600;
+    }
+
+    .schedule-table tbody td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+
+    .schedule-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .schedule-table tbody td a {
+      color: var(--terra);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .type-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: 1px solid var(--ink);
+      background-color: var(--paper-2);
+      color: var(--ink);
+    }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--gap);
+      align-items: stretch;
+    }
+
+    .event-card {
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+    }
+
+    .event-card[hidden] {
+      display: none;
+    }
+
+    .event-media {
+      position: relative;
+      border-bottom: var(--border);
+      background-color: var(--paper-2);
+      overflow: hidden;
+    }
+
+    .event-media img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+
+    .event-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background-color: var(--ink);
+      color: var(--card);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 5px 10px;
+      border: 1px solid var(--ink);
+    }
+
+    .event-date-tag {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background-color: var(--card);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border: var(--border);
+    }
+
+    .event-body {
+      padding: 22px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .event-venue {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--terra);
+    }
+
+    .event-body h3 {
+      font-size: 1.4rem;
+    }
+
+    .event-body p {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .event-actions {
+      margin-top: auto;
+      padding-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .site-footer {
+      background-color: var(--ink);
+      color: var(--card);
+      border-top: var(--border);
+      padding-block: 36px 28px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand-desc {
+      font-size: 14px;
+      line-height: 1.5;
+      color: rgba(244, 241, 234, 0.72);
+      max-width: 34ch;
+      margin-top: 6px;
+    }
+
+    .footer-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      align-self: center;
+    }
+
+    .footer-nav a {
+      color: rgba(244, 241, 234, 0.85);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .footer-nav a:hover {
+      color: var(--card);
+    }
+
+    .footer-bottom {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(244, 241, 234, 0.14);
+    }
+
+    .footer-copy {
+      font-size: 13px;
+      color: rgba(244, 241, 234, 0.65);
+    }
+
+    .toast-region {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toast-item {
+      background: var(--card);
+      color: var(--ink);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .toast-undo {
+      background: none;
+      border: 0;
+      color: var(--terra);
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    @media (max-width: 1023px) {
+      .events-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .schedule-table {
+        display: block;
+        overflow-x: auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body data-page="events" data-base="../">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-block" href="../index.html">
+        <span class="brand-wordmark">ROAM</span>
+        <span class="brand-sub">Digital City Magazine</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <div class="dropdown">
+          <button type="button" class="dropdown-trigger" aria-expanded="false">Districts &amp; Street Food ▾</button>
+          <ul class="dropdown-menu">
+            <li><a href="../beyoglu-story.html">District stories</a></li>
+            <li><a href="../beyoglu-story.html#street-food">Street food</a></li>
+          </ul>
+        </div>
+        <a href="culture.html">Art &amp; Culture</a>
+        <a class="active" href="events.html" aria-current="page">Events</a>
+        <a href="sounds.html">City Sounds</a>
+        <a href="explore.html">Explore</a>
+        <button type="button" class="btn alt" id="saved-count-btn">Saved (<span id="saved-count">0</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-main">
+    <section class="events-hero" aria-labelledby="events-title">
+      <div class="container">
+        <div class="hero-top">
+          <div>
+            <p class="eyebrow">Beyoğlu Calendar · December 2026</p>
+            <h1 id="events-title">Events</h1>
+            <p class="hero-lead">
+              Concerts, stage plays, stand-up nights, and cultural festivals taking place across Beyoğlu venues this month—all with direct Bubilet ticket links.
+            </p>
+          </div>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter events by category">
+          <button type="button" class="filter-btn is-active" data-filter="all">All (6)</button>
+          <button type="button" class="filter-btn" data-filter="concert">Concerts (3)</button>
+          <button type="button" class="filter-btn" data-filter="theatre">Theatre &amp; Stage (2)</button>
+          <button type="button" class="filter-btn" data-filter="festival">Festivals (1)</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="events-grid-section" aria-labelledby="picks-heading">
+      <div class="container">
+        <p class="eyebrow">December Picks in Beyoğlu</p>
+        <h2 id="picks-heading">Concerts, Theatre &amp; Festivals</h2>
+
+        <div class="events-grid">
+          <article class="card event-card" data-category="concert">
+            <figure class="event-media">
+              <span class="event-badge">Concert</span>
+              <span class="event-date-tag">18 Dec · 22:00</span>
+              <img src="buyukevabluka.jpg" alt="Beyoğlu street atmosphere for Büyük Ev Ablukada concert" loading="lazy">
+            </figure>
+            <div class="event-body">
+              <span class="event-venue">Beyoğlu · Istanbul</span>
+              <h3>Büyük Ev Ablukada — Kırdı Dümeni Beyoğlu'na</h3>
+              <p>High-energy Istanbul indie and electronic-rock night bringing their signature stage set back to Beyoğlu.</p>
+              <div class="event-actions">
+                <a class="btn small" href="https://www.bubilet.com.tr/istanbul/etkinlik/buyuk-ev-ablukada-kirdi-dumeni-beyogluna" target="_blank" rel="noopener noreferrer">Tickets on Bubilet ↗</a>
+                <button type="button" class="btn alt small save-btn" data-id="ev-buyuk-ev" data-title="Büyük Ev Ablukada — Kırdı Dümeni Beyoğlu'na" data-url="pages/events.html" data-type="Event">Save</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card event-card" data-category="concert">
+            <figure class="event-media">
+              <span class="event-badge">Concert</span>
+              <span class="event-date-tag">19 Dec · 19:30</span>
+              <img src="2.resim.jpg" alt="Candlelit acoustic concert atmosphere at Beyoğlu Sahne" loading="lazy">
+            </figure>
+            <div class="event-body">
+              <span class="event-venue">Beyoğlu Sahne · Beyoğlu</span>
+              <h3>Candela Concert: Echoes of History &amp; Lights of Beauty</h3>
+              <p>Live chamber strings and timeless melodies performed under the glow of 2,500 candles in Beyoğlu.</p>
+              <div class="event-actions">
+                <a class="btn small" href="https://www.bubilet.com.tr/istanbul/etkinlik/candela-echoes-of-history-lights-of-beauty" target="_blank" rel="noopener noreferrer">Tickets on Bubilet ↗</a>
+                <button type="button" class="btn alt small save-btn" data-id="ev-candela" data-title="Candela Concert: Echoes of History & Lights of Beauty" data-url="pages/events.html" data-type="Event">Save</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card event-card" data-category="concert">
+            <figure class="event-media">
+              <span class="event-badge">Concert</span>
+              <span class="event-date-tag">20 Dec · 22:00</span>
+              <img src="3.resimjpg.jpg" alt="Live music night around Holly Stone Beyoğlu" loading="lazy">
+            </figure>
+            <div class="event-body">
+              <span class="event-venue">Holly Stone Beyoğlu · İstiklal</span>
+              <h3>Holly Stone Beyoğlu — Live Music &amp; Stage Nights</h3>
+              <p>Rock, hip-hop, and late-night live sets right off İstiklal Avenue at Beyoğlu's Fitaş Stage.</p>
+              <div class="event-actions">
+                <a class="btn small" href="https://www.bubilet.com.tr/istanbul/etkinlik/ozi-vrd-x-g0kay" target="_blank" rel="noopener noreferrer">Tickets on Bubilet ↗</a>
+                <button type="button" class="btn alt small save-btn" data-id="ev-holly-stone" data-title="Holly Stone Beyoğlu — Live Music & Stage Nights" data-url="pages/events.html" data-type="Event">Save</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card event-card" data-category="theatre">
+            <figure class="event-media">
+              <span class="event-badge">Theatre</span>
+              <span class="event-date-tag">21 Dec · 20:30</span>
+              <img src="5.resim.jpg" alt="Neighborhood details celebrating Beyoğlu'nda Gizli Kanto" loading="lazy">
+            </figure>
+            <div class="event-body">
+              <span class="event-venue">Beyoğlu Stage</span>
+              <h3>Beyoğlu'nda Gizli Kanto: Bir Komedi Müzikali</h3>
+              <p>A seven-actor musical comedy rooted in traditional Turkish tuluat storytelling and old Beyoğlu stage spirit.</p>
+              <div class="event-actions">
+                <a class="btn small" href="https://www.bubilet.com.tr/istanbul/etkinlik/beyoglunda-gizli-kanto-bir-komedi-muzikali" target="_blank" rel="noopener noreferrer">Tickets on Bubilet ↗</a>
+                <button type="button" class="btn alt small save-btn" data-id="ev-gizli-kanto" data-title="Beyoğlu'nda Gizli Kanto: Bir Komedi Müzikali" data-url="pages/events.html" data-type="Event">Save</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card event-card" data-category="theatre">
+            <figure class="event-media">
+              <span class="event-badge">Theatre</span>
+              <span class="event-date-tag">22 Dec · 20:30</span>
+              <img src="şıngır.jpg" alt="Theatre stage atmosphere for Şıngır Şıngır Beyoğlu" loading="lazy">
+            </figure>
+            <div class="event-body">
+              <span class="event-venue">Beyoğlu Stage</span>
+              <h3>Ali Poyrazoğlu — Şıngır Şıngır Beyoğlu</h3>
+              <p>A lively, music-filled theatre tribute to old Beyoğlu passages, cinema memories, and neighborhood characters.</p>
+              <div class="event-actions">
+                <a class="btn small" href="https://www.bubilet.com.tr/istanbul/etkinlik/singir-singir-beyoglu-oyunu" target="_blank" rel="noopener noreferrer">Tickets on Bubilet ↗</a>
+                <button type="button" class="btn alt small save-btn" data-id="ev-singir-beyoglu" data-title="Ali Poyrazoğlu — Şıngır Şıngır Beyoğlu" data-url="pages/events.html" data-type="Event">Save</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card event-card" data-category="festival">
+            <figure class="event-media">
+              <span class="event-badge">Festival</span>
+              <span class="event-date-tag">All Month · AKM</span>
+              <img src="8.resim.jpg" alt="Beyoğlu Kültür Yolu Festivali and AKM stage atmosphere" loading="lazy">
+            </figure>
+            <div class="event-body">
+              <span class="event-venue">AKM Türk Telekom Opera Salonu · Beyoğlu</span>
+              <h3>Beyoğlu Kültür Yolu Festivali &amp; AKM Season</h3>
+              <p>Opera, world music concerts, and multi-arts festival performances hosted at Taksim's Atatürk Cultural Center.</p>
+              <div class="event-actions">
+                <a class="btn small" href="https://www.bubilet.com.tr/istanbul/etkinlik/beyoglu-kultur-yolu-festivali-mark-eliyahu" target="_blank" rel="noopener noreferrer">Tickets on Bubilet ↗</a>
+                <button type="button" class="btn alt small save-btn" data-id="ev-kultur-yolu" data-title="Beyoğlu Kültür Yolu Festivali & AKM Season" data-url="pages/events.html" data-type="Event">Save</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="schedule-section" aria-labelledby="schedule-heading">
+      <div class="container">
+        <p class="eyebrow">Schedule</p>
+        <h2 id="schedule-heading">December 2026 Beyoğlu Event Calendar</h2>
+
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th scope="col">Date &amp; Time</th>
+              <th scope="col">Type</th>
+              <th scope="col">Event</th>
+              <th scope="col">Beyoğlu Venue</th>
+              <th scope="col">Tickets</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-category="concert">
+              <td>18 Dec · 22:00</td>
+              <td><span class="type-pill">Concert</span></td>
+              <td>Büyük Ev Ablukada — Kırdı Dümeni Beyoğlu'na</td>
+              <td>Beyoğlu</td>
+              <td><a href="https://www.bubilet.com.tr/istanbul/etkinlik/buyuk-ev-ablukada-kirdi-dumeni-beyogluna" target="_blank" rel="noopener noreferrer">Bubilet ↗</a></td>
+            </tr>
+            <tr data-category="concert">
+              <td>19 Dec · 19:30</td>
+              <td><span class="type-pill">Concert</span></td>
+              <td>Candela Concert: Echoes of History &amp; Lights of Beauty</td>
+              <td>Beyoğlu Sahne</td>
+              <td><a href="https://www.bubilet.com.tr/istanbul/etkinlik/candela-echoes-of-history-lights-of-beauty" target="_blank" rel="noopener noreferrer">Bubilet ↗</a></td>
+            </tr>
+            <tr data-category="concert">
+              <td>20 Dec · 22:00</td>
+              <td><span class="type-pill">Concert</span></td>
+              <td>Holly Stone Beyoğlu — Live Music &amp; Stage Nights</td>
+              <td>Holly Stone Beyoğlu</td>
+              <td><a href="https://www.bubilet.com.tr/istanbul/etkinlik/ozi-vrd-x-g0kay" target="_blank" rel="noopener noreferrer">Bubilet ↗</a></td>
+            </tr>
+            <tr data-category="theatre">
+              <td>21 Dec · 20:30</td>
+              <td><span class="type-pill">Theatre</span></td>
+              <td>Beyoğlu'nda Gizli Kanto: Bir Komedi Müzikali</td>
+              <td>Beyoğlu</td>
+              <td><a href="https://www.bubilet.com.tr/istanbul/etkinlik/beyoglunda-gizli-kanto-bir-komedi-muzikali" target="_blank" rel="noopener noreferrer">Bubilet ↗</a></td>
+            </tr>
+            <tr data-category="theatre">
+              <td>22 Dec · 20:30</td>
+              <td><span class="type-pill">Theatre</span></td>
+              <td>Ali Poyrazoğlu — Şıngır Şıngır Beyoğlu</td>
+              <td>Beyoğlu</td>
+              <td><a href="https://www.bubilet.com.tr/istanbul/etkinlik/singir-singir-beyoglu-oyunu" target="_blank" rel="noopener noreferrer">Bubilet ↗</a></td>
+            </tr>
+            <tr data-category="festival">
+              <td>December · 20:00</td>
+              <td><span class="type-pill">Festival</span></td>
+              <td>Beyoğlu Kültür Yolu Festivali &amp; AKM Season</td>
+              <td>AKM · Taksim / Beyoğlu</td>
+              <td><a href="https://www.bubilet.com.tr/istanbul/etkinlik/beyoglu-kultur-yolu-festivali-mark-eliyahu" target="_blank" rel="noopener noreferrer">Bubilet ↗</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <span class="brand-wordmark">ROAM</span>
+          <p class="footer-brand-desc">Every city has a story. Discover the streets. Feel the culture. Explore the city.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="../index.html">Home</a>
+          <a href="../beyoglu-story.html">Districts &amp; Street Food</a>
+          <a href="culture.html">Art &amp; Culture</a>
+          <a href="events.html">Events</a>
+          <a href="sounds.html">City Sounds</a>
+          <a href="explore.html">Explore</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 ROAM Magazine. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "terra_saved";
+      let savedItems = [];
+      let lastRemoved = null;
+
+      function readSaved() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function writeSaved(items) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        } catch (err) {
+          // Storage blocked or unavailable
+        }
+      }
+
+      function updateSaveButtons() {
+        const countEl = document.getElementById("saved-count");
+        if (countEl) countEl.textContent = String(savedItems.length);
+
+        document.querySelectorAll(".save-btn").forEach((btn) => {
+          const id = btn.getAttribute("data-id");
+          const exists = savedItems.some((item) => item.id === id);
+          btn.textContent = exists ? "Saved ✓" : "Save";
+        });
+      }
+
+      function showToast(message, showUndo) {
+        const region = document.getElementById("toast-region");
+        if (!region) return;
+        region.innerHTML = "";
+
+        const toast = document.createElement("div");
+        toast.className = "toast-item";
+
+        const text = document.createElement("span");
+        text.textContent = message;
+        toast.appendChild(text);
+
+        if (showUndo && lastRemoved) {
+          const undoBtn = document.createElement("button");
+          undoBtn.type = "button";
+          undoBtn.className = "toast-undo";
+          undoBtn.textContent = "Undo";
+          undoBtn.addEventListener("click", function () {
+            savedItems.push(lastRemoved);
+            lastRemoved = null;
+            writeSaved(savedItems);
+            updateSaveButtons();
+            region.innerHTML = "";
+          });
+          toast.appendChild(undoBtn);
+        }
+
+        region.appendChild(toast);
+      }
+
+      savedItems = readSaved();
+      updateSaveButtons();
+
+      document.querySelectorAll(".save-btn").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          const item = {
+            id: btn.getAttribute("data-id"),
+            title: btn.getAttribute("data-title"),
+            url: btn.getAttribute("data-url"),
+            type: btn.getAttribute("data-type")
+          };
+          const index = savedItems.findIndex((entry) => entry.id === item.id);
+          if (index > -1) {
+            lastRemoved = savedItems.splice(index, 1)[0];
+            writeSaved(savedItems);
+            updateSaveButtons();
+            showToast("Removed.", true);
+          } else {
+            savedItems.push(item);
+            writeSaved(savedItems);
+            updateSaveButtons();
+            showToast("Saved to your list", false);
+          }
+        });
+      });
+
+      const dropdownTrigger = document.querySelector(".dropdown-trigger");
+      const dropdown = document.querySelector(".dropdown");
+      if (dropdownTrigger && dropdown) {
+        dropdownTrigger.addEventListener("click", function () {
+          const isOpen = dropdown.classList.toggle("open");
+          dropdownTrigger.setAttribute("aria-expanded", String(isOpen));
+        });
+      }
+
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const eventCards = document.querySelectorAll(".event-card");
+      const scheduleRows = document.querySelectorAll(".schedule-table tbody tr");
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", function () {
+          const selected = btn.getAttribute("data-filter");
+          filterBtns.forEach((b) => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+
+          eventCards.forEach((card) => {
+            const cat = card.getAttribute("data-category");
+            card.hidden = selected !== "all" && cat !== selected;
+          });
+
+          scheduleRows.forEach((row) => {
+            const cat = row.getAttribute("data-category");
+            row.hidden = selected !== "all" && cat !== selected;
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
